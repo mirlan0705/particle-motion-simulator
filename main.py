@@ -8,10 +8,14 @@ pygame.display.set_caption("Particle Motion Simulator")
 
 clock = pygame.time.Clock()
 
-x = 100
-y = 100
-vx = 5
-vy = 2.5
+particles = []
+
+for i in range(100):
+    x = random.randint(0, 800)
+    y = random.randint(0, 800)
+    vx = random.randint(-3, 3)
+    vy = random.randint(-3, 3)
+    particles.append([x,y,vx,vy]) 
 
 running = True
 
@@ -19,18 +23,21 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-
-    x = x + vx
-    y = y + vy
-
-    if x <= 0 or x >= 800:
-        vx *= -1
-
-    if y <= 0 or y >= 800:
-        vy *= -1
     
     screen.fill((0, 0, 0))
-    pygame.draw.circle(screen, (255,255,255), (x,y), 5)
+
+    for p in particles:
+        p[0]=p[0]+p[2]
+        p[1]=p[1]+p[3]
+
+        if p[0] <= 0 or p[0] >= 800:
+            p[2] = p[2] * -1
+        
+        if p[1] <= 0 or p[1] >= 800:
+            p[3] = p[3] * -1
+    
+        pygame.draw.circle(screen, (255,255,255), (p[0],p[1]), 5)
+
     pygame.display.flip()
     clock.tick(60)
 
