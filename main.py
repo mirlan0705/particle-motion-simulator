@@ -17,6 +17,9 @@ for i in range(100):
     vy = random.randint(-3, 3)
     particles.append([x,y,vx,vy]) 
 
+center_x = 400
+center_y = 400
+
 running = True
 
 while running:
@@ -27,8 +30,16 @@ while running:
     screen.fill((0, 0, 0))
 
     for p in particles:
-        p[0]=p[0]+p[2]
-        p[1]=p[1]+p[3]
+        dx = center_x - p[0]
+        dy = center_y - p[1]
+
+        distance = (dx**2 + dy**2) ** 0.5
+        dx = dx / distance
+        dy = dy / distance
+
+        speed = 2
+        p[0] = p[0] + dx * speed
+        p[1] = p[1] + dy * speed
 
         if p[0] <= 0 or p[0] >= 800:
             p[2] = p[2] * -1
